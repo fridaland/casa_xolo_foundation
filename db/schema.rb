@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_13_205336) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_16_205806) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -106,6 +106,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_13_205336) do
     t.string "primary_contact_email"
     t.string "primary_contact_name"
     t.datetime "updated_at", null: false
+    t.index ["primary_contact_email"], name: "index_parents_on_primary_contact_email", unique: true
   end
 
   create_table "people", force: :cascade do |t|
@@ -143,6 +144,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_13_205336) do
     t.date "start_date", null: false
     t.integer "status", default: 0, null: false
     t.datetime "updated_at", null: false
+    t.index ["parent_id", "pet_id", "placement_type"], name: "index_placements_on_parent_id_and_pet_id_and_placement_type", unique: true
     t.index ["parent_id"], name: "index_placements_on_parent_id"
     t.index ["pet_id"], name: "index_placements_on_pet_id"
   end
