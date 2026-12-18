@@ -38,6 +38,7 @@ class PetDashboard < Administrate::BaseDashboard
     ),
     vaccinated: Field::Boolean,
     microchipped: Field::Boolean,
+    fosterable: Field::Boolean,
     weight: Field::Number.with_options(decimals: 2),
     photos: Field::ActiveStorage.with_options(
       show_preview_size: [150, 150],
@@ -79,6 +80,7 @@ class PetDashboard < Administrate::BaseDashboard
     spayed_neutered
     vaccinated
     microchipped
+    fosterable
     photos
     weight
     created_at
@@ -102,6 +104,7 @@ class PetDashboard < Administrate::BaseDashboard
     spayed_neutered
     vaccinated
     microchipped
+    fosterable
     photos
     weight
   ].freeze

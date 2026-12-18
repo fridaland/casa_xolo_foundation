@@ -2,20 +2,20 @@ require "rails_helper"
 
 RSpec.describe Pet, type: :model do
   describe "fosterable" do
-    it "defaults to false" do
+    it "defaults to true" do
       pet = build(:pet)
-      expect(pet.fosterable).to be false
+      expect(pet.fosterable).to be true
     end
 
-    it "can be set to true" do
-      pet = build(:pet, :fosterable)
-      expect(pet.fosterable).to be true
+    it "can be set to false by an admin" do
+      pet = build(:pet, fosterable: false)
+      expect(pet.fosterable).to be false
     end
 
     describe ".fosterable" do
       it "returns only fosterable pets" do
-        fosterable = create(:pet, :fosterable)
-        non_fosterable = create(:pet)
+        fosterable = create(:pet)
+        non_fosterable = create(:pet, fosterable: false)
 
         expect(Pet.fosterable).to include(fosterable)
         expect(Pet.fosterable).not_to include(non_fosterable)
